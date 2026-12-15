@@ -1,9 +1,23 @@
 {
-  "generated": "2026-12-15T15:39:30",
+  "generated": "2026-12-15T16:12:09",
   "reels": [
     {
+      "id": "viral290k-park01-energetic-trial",
+      "title": "Park 01 TRIAL REEL (44s) \u2014 Energetic Voice + Beat + Real Air-Brake SFX",
+      "series": "CDLBlitz 3D Trial",
+      "duration": "44.5s",
+      "size_mb": 27.2,
+      "filename": "CDLBlitz_Park01_BlindSideTruckStop_EnergeticTrial_1080p.mp4",
+      "video_url": "media/CDLBlitz_Park01_BlindSideTruckStop_EnergeticTrial_1080p.mp4",
+      "keyword": "CDL",
+      "caption": "every truck driver dreads the blind-side spot between two sleepers at a packed truck stop\n\ncutting toward your passenger side turns 53 feet of trailer into a solid wall across your mirrors. keep the approach shallow, put your hand on the bottom of the wheel, and push right so the trailer tracks into the lane\n\nset the brakes halfway, get out and look at that blind rear corner before rolling another inch, then steer left to bring the cab straight between both rigs. download the CDLBlitz app from the App Store to practice blind-side backing sims and CDL tests\n\n#cdl #blindsidebacking #cdlbacking #truckstop #semitruck #truckdriver #trucking #classacdl #cdltest #cdlpractice #truckerlife #truckingschool #cdlblitz",
+      "dm": "got the CDLBlitz app on the App Store right here for blind-side backing practice + all 50-state CDL quizzes: https://apps.apple.com/app/id6843642267",
+      "app_store_url": "https://apps.apple.com/app/id6843642267",
+      "added": "2026-12-15"
+    },
+    {
       "id": "viral290k-park01-blindside-truckstop",
-      "title": "Park 01 (44s) — Tight Truck-Stop Blind-Side Parking Between Two Sleepers",
+      "title": "Park 01 (44s) \u2014 Tight Truck-Stop Blind-Side Parking Between Two Sleepers",
       "series": "CDLBlitz 3D",
       "duration": "44.5s",
       "size_mb": 27.2,
@@ -17,7 +31,7 @@
     },
     {
       "id": "viral290k-park02-curbside-parallel",
-      "title": "Park 02 (43s) — Curbside Parallel Park a 70-Ft Semi Between Two Trucks",
+      "title": "Park 02 (43s) \u2014 Curbside Parallel Park a 70-Ft Semi Between Two Trucks",
       "series": "CDLBlitz 3D",
       "duration": "42.8s",
       "size_mb": 16.6,
@@ -31,7 +45,7 @@
     },
     {
       "id": "viral290k-park03-tight-dock-pullup",
-      "title": "Park 03 (46s) — Tight Alley-Dock Jackknife Rescue & Pull-Up Reset",
+      "title": "Park 03 (46s) \u2014 Tight Alley-Dock Jackknife Rescue & Pull-Up Reset",
       "series": "CDLBlitz 3D",
       "duration": "46.3s",
       "size_mb": 25.1,
