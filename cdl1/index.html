@@ -6,199 +6,64 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>CDL1 Private Video Drop</title>
+<title>CDL1 Video Drop</title>
 <style>
-:root{--bg:#090d10;--card:#11171c;--card2:#172027;--line:#23303a;--fg:#f1f5f9;--muted:#94a3b8;--accent:#10b981;--danger:#ef4444;--r:16px}
+:root{--bg:#090d10;--card:#11171c;--card2:#172027;--line:#23303a;--fg:#f1f5f9;--muted:#94a3b8;--accent:#10b981;--r:16px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;line-height:1.45;padding-bottom:calc(env(safe-area-inset-bottom,24px) + 24px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;line-height:1.45;padding-bottom:calc(env(safe-area-inset-bottom,28px) + 24px)}
 header{position:sticky;top:0;z-index:20;background:rgba(9,13,16,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:14px 16px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:680px;margin:0 auto}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.01em}
 .dot{width:10px;height:10px;border-radius:99px;background:var(--accent);box-shadow:0 0 12px var(--accent)}
-.top-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(16,185,129,.14);color:#6ee7b7;border:1px solid rgba(16,185,129,.35)}
-.icon-btn{border:1px solid var(--line);background:var(--card2);color:var(--fg);font-size:12px;font-weight:700;padding:6px 10px;border-radius:10px;cursor:pointer}
-.icon-btn:active{transform:scale(.97)}
 main{max-width:680px;margin:0 auto;padding:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:16px}
-.title{font-size:18px;font-weight:800;margin:0;line-height:1.25;word-break:break-word}
-.sub{font-size:13px;color:var(--muted);margin:6px 0 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--fg);font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;transition:transform .08s}
 .btn:active{transform:scale(.98)}
 .btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#042416}
 .btn.subtle{padding:10px 12px;font-size:13px}
 .btn.done{background:rgba(16,185,129,.15);border-color:var(--accent);color:#6ee7b7}
-.btn.danger{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.38);color:#fca5a5}
 .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.lbl{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
-.inp,.ta{width:100%;background:#0b1014;color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;font-size:14px;outline:none}
-.inp:focus,.ta:focus{border-color:var(--accent)}
-.ta{min-height:72px;resize:vertical}
-.dropzone{border:1.5px dashed #334155;background:#0b1014;border-radius:14px;padding:22px 16px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
-.dropzone.drag{border-color:var(--accent);background:rgba(16,185,129,.08)}
-.dropzone strong{display:block;font-size:15px;margin-bottom:4px}
-.dropzone span{font-size:12px;color:var(--muted)}
-.prog-wrap{margin-top:12px;background:#0b1014;border:1px solid var(--line);border-radius:999px;height:10px;overflow:hidden}
-.prog-bar{height:100%;width:0%;background:var(--accent);transition:width .12s linear}
-.prog-txt{font-size:12px;color:#6ee7b7;font-weight:700;margin-top:6px;text-align:center}
 .meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
 .chip{font-size:12px;font-weight:600;padding:4px 9px;border-radius:8px;background:var(--card2);color:var(--muted);border:1px solid var(--line)}
 .chip.em{color:#6ee7b7;border-color:rgba(16,185,129,.35);background:rgba(16,185,129,.1)}
-.vwrap{border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line);margin:0 auto 12px;min-height:130px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:16px}
-.vwrap.loaded{padding:0;max-height:70vh}
-video{width:100%;max-height:70vh;object-fit:contain;display:block;background:#000}
+.title{font-size:18px;font-weight:800;margin:0;line-height:1.25}
+.vwrap{border-radius:14px;overflow:hidden;background:#000;aspect-ratio:9/16;max-height:70vh;margin:0 auto 12px;border:1px solid var(--line)}
+video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
 .box{background:#0b1014;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px;white-space:pre-wrap;word-break:break-word;margin-top:6px;color:#e2e8f0}
-.step{font-size:13px;color:#cbd5e1;margin:6px 0}
-.step code{background:#0b1014;border:1px solid var(--line);padding:2px 6px;border-radius:6px;font-size:12px;color:#6ee7b7}
-.err{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);color:#fecaca;border-radius:12px;padding:10px 12px;font-size:13px;margin-top:10px}
-.empty{text-align:center;color:var(--muted);padding:28px 16px;font-size:14px}
+.lbl{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#f8fafc;color:#0f172a;font-weight:800;font-size:14px;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:all .18s;z-index:50;box-shadow:0 8px 30px rgba(0,0,0,.45)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.hidden{display:none!important}
-a.link{color:#6ee7b7;text-decoration:none;font-weight:700}
 </style>
 </head>
 <body>
 <header>
   <div class="top">
-    <div class="brand"><span class="dot"></span><span>CDL1 Private Drop</span></div>
-    <div class="top-actions">
-      <span class="pill" id="countBadge">Locked</span>
-      <button class="icon-btn hidden" id="refreshBtn" title="Refresh list">Refresh</button>
-      <button class="icon-btn hidden" id="shareBtn" title="Copy private cofounder link">Share Link</button>
-      <button class="icon-btn hidden" id="logoutBtn" title="Lock this browser">Lock</button>
-    </div>
+    <div class="brand"><span class="dot"></span><span>CDL1 Video Drop</span></div>
+    <span class="pill" id="countBadge">Loading…</span>
   </div>
 </header>
-
-<main>
-  <!-- Auth Gate -->
-  <section id="authView" class="card">
-    <h1 class="title">Unlock Private Repo (0xnirlin/cdl1)</h1>
-    <p class="sub">All videos stay 100% inside the private GitHub repo. Paste your GitHub token once — it saves only in this browser.</p>
-
-    <div class="lbl">GitHub Access Token</div>
-    <input id="tokenInput" class="inp" type="password" placeholder="github_pat_... or ghp_..." autocomplete="off">
-    <button id="unlockBtn" class="btn primary" style="margin-top:10px">Unlock CDL1 Drop</button>
-    <div id="authErr" class="err hidden"></div>
-
-    <div class="lbl" style="margin-top:20px">Need a token? (15 seconds)</div>
-    <div class="step"><strong>Owner (0xnirlin):</strong> <a class="link" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create Fine-Grained Token</a> → Repository access: <code>Only select repositories → cdl1</code> → Permissions → Repository → <code>Contents: Read and write</code>.</div>
-    <div class="step"><strong>Cofounder (Tayyabahsankhan):</strong> Ask owner for the 1-tap <strong>Share Link</strong>, or <a class="link" href="https://github.com/settings/tokens/new?scopes=repo&description=CDL1+Video+Drop" target="_blank" rel="noopener">Generate Classic Token (repo)</a> after accepting the repo invite.</div>
-    <div class="step">Prefer GitHub directly? <a class="link" href="https://github.com/0xnirlin/cdl1/tree/main/videos" target="_blank" rel="noopener">Open private videos/ folder on GitHub</a>.</div>
-  </section>
-
-  <!-- Main App -->
-  <section id="appView" class="hidden">
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
-        <h2 class="title">Upload Video</h2>
-        <a class="link" style="font-size:12px" href="https://github.com/0xnirlin/cdl1/tree/main/videos" target="_blank" rel="noopener">Open Repo ↗</a>
-      </div>
-
-      <div id="dropzone" class="dropzone">
-        <strong id="dropTitle">Tap to pick a video or drag &amp; drop</strong>
-        <span id="dropSub">MP4 / MOV / WEBM · up to 70 MB per video in browser (100 MB via git push)</span>
-        <input id="fileInput" type="file" accept="video/*,.mp4,.mov,.m4v,.webm" class="hidden">
-      </div>
-
-      <div id="uploadFields" class="hidden">
-        <div class="lbl">Title (optional)</div>
-        <input id="vidTitle" class="inp" type="text" placeholder="e.g. Air brake leak test reel v1">
-        <div class="lbl">Caption / Notes (optional)</div>
-        <textarea id="vidNote" class="ta" placeholder="Optional caption, hook, or notes for posting..."></textarea>
-        <button id="uploadBtn" class="btn primary" style="margin-top:12px">Upload to Private Repo</button>
-      </div>
-
-      <div id="uploadProgWrap" class="hidden">
-        <div class="prog-wrap"><div id="uploadProgBar" class="prog-bar"></div></div>
-        <div id="uploadProgTxt" class="prog-txt">Preparing…</div>
-      </div>
-      <div id="uploadErr" class="err hidden"></div>
-    </div>
-
-    <div id="videoList"></div>
-  </section>
-</main>
-
+<main id="reelsRoot"></main>
 <div id="toast" class="toast"></div>
 
 <script>
-const OWNER = '0xnirlin';
-const REPO = 'cdl1';
-const BRANCH = 'main';
-const VIDEO_DIR = 'videos';
-const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
-const TOKEN_KEY = 'cdl1_gh_token_v1';
-const DONE_KEY = 'cdl1_downloaded_v1';
-const MAX_WEB_MB = 70;
-const VIDEO_RE = /\.(mp4|mov|m4v|webm)$/i;
+const POSTED_KEY = 'cdl1_drop_posted_v1';
+let manifest = null;
 
-let token = '';
-let selectedFile = null;
-let blobCache = new Map();
-let currentUser = '';
+function esc(s){
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
 
-const $ = id => document.getElementById(id);
-
-function toast(msg) {
-  const t = $('toast');
+function toast(msg){
+  const t = document.getElementById('toast');
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(window._tt);
-  window._tt = setTimeout(() => t.classList.remove('show'), 2300);
+  window._tt = setTimeout(() => t.classList.remove('show'), 2100);
 }
 
-function esc(s) {
-  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
-
-function mimeFor(name) {
-  const ext = name.split('.').pop().toLowerCase();
-  if (ext === 'mov') return 'video/quicktime';
-  if (ext === 'webm') return 'video/webm';
-  return 'video/mp4';
-}
-
-function fmtMB(bytes) {
-  return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
-}
-
-function cleanFileName(name) {
-  const dot = name.lastIndexOf('.');
-  const base = (dot > 0 ? name.slice(0, dot) : name)
-    .toLowerCase().replace(/[^a-z0-9_-]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 60) || 'video';
-  const ext = (dot > 0 ? name.slice(dot).toLowerCase() : '.mp4').replace(/[^a-z0-9.]/g, '') || '.mp4';
-  const d = new Date();
-  const pad = n => String(n).padStart(2, '0');
-  const stamp = `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`;
-  return `${stamp}_${base}${ext}`;
-}
-
-function prettyName(name) {
-  return name.replace(/^\d{8}-\d{6}_/, '').replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim() || name;
-}
-
-function parseStamp(name) {
-  const m = name.match(/^(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})(\d{2})_/);
-  if (!m) return '';
-  return `${m[1]}-${m[2]}-${m[3]} ${m[4]}:${m[5]}`;
-}
-
-function getDoneSet() {
-  try { return new Set(JSON.parse(localStorage.getItem(DONE_KEY) || '[]')); }
-  catch { return new Set(); }
-}
-
-function toggleDone(path) {
-  const s = getDoneSet();
-  if (s.has(path)) s.delete(path); else s.add(path);
-  localStorage.setItem(DONE_KEY, JSON.stringify([...s]));
-  loadVideos();
-}
-
-async function copyText(text, label) {
+async function copyText(text, label){
   try {
     await navigator.clipboard.writeText(text);
     toast('Copied ' + label);
@@ -213,439 +78,109 @@ async function copyText(text, label) {
   }
 }
 
-async function ghJson(path, opts = {}) {
-  const sep = path.includes('?') ? '&' : '?';
-  const url = path.startsWith('http') ? path : `${API}${path}${sep}_=${Date.now()}`;
-  const res = await fetch(url, {
-    ...opts,
-    headers: {
-      'Authorization': `Bearer ${token}`,
-      'Accept': 'application/vnd.github+json',
-      ...(opts.headers || {})
+async function shareOrDownloadUrl(url, filename, mime, btn){
+  const orig = btn.textContent;
+  btn.textContent = 'Preparing video…';
+  btn.disabled = true;
+  try {
+    const res = await fetch(url);
+    const buf = await res.arrayBuffer();
+    const file = new File([buf], filename, {type: mime});
+    if (navigator.canShare && navigator.canShare({files:[file]})) {
+      try {
+        await navigator.share({files:[file], title: filename});
+        toast('Opened Share Sheet');
+        return;
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;
+      }
     }
-  });
-  if (!res.ok) {
-    let msg = `GitHub HTTP ${res.status}`;
-    try { const j = await res.json(); if (j.message) msg = j.message; } catch {}
-    throw new Error(msg);
-  }
-  return res.status === 204 ? null : res.json();
-}
-
-function readAsBase64(file) {
-  return new Promise((resolve, reject) => {
-    const fr = new FileReader();
-    fr.onerror = () => reject(new Error('Could not read file'));
-    fr.onload = () => {
-      const s = String(fr.result || '');
-      const i = s.indexOf(',');
-      resolve(i >= 0 ? s.slice(i + 1) : s);
-    };
-    fr.readAsDataURL(file);
-  });
-}
-
-function putFileWithProgress(repoPath, base64Content, message, onProgress) {
-  return new Promise((resolve, reject) => {
-    const xhr = new XMLHttpRequest();
-    xhr.open('PUT', `${API}/contents/${repoPath.split('/').map(encodeURIComponent).join('/')}`);
-    xhr.setRequestHeader('Authorization', `Bearer ${token}`);
-    xhr.setRequestHeader('Accept', 'application/vnd.github+json');
-    xhr.setRequestHeader('Content-Type', 'application/json');
-    xhr.upload.onprogress = e => {
-      if (e.lengthComputable && onProgress) onProgress(Math.round((e.loaded / e.total) * 100));
-    };
-    xhr.onerror = () => reject(new Error('Network error during upload'));
-    xhr.onload = () => {
-      if (xhr.status >= 200 && xhr.status < 300) {
-        try { resolve(JSON.parse(xhr.responseText)); } catch { resolve({}); }
-      } else {
-        let msg = `Upload failed (HTTP ${xhr.status})`;
-        try { const j = JSON.parse(xhr.responseText); if (j.message) msg = j.message; } catch {}
-        reject(new Error(msg));
-      }
-    };
-    xhr.send(JSON.stringify({ message, content: base64Content, branch: BRANCH }));
-  });
-}
-
-function fetchBlobWithProgress(sha, mime, onProgress) {
-  if (blobCache.has(sha)) return Promise.resolve(blobCache.get(sha));
-  return new Promise((resolve, reject) => {
-    const xhr = new XMLHttpRequest();
-    xhr.open('GET', `${API}/git/blobs/${sha}`);
-    xhr.responseType = 'arraybuffer';
-    xhr.setRequestHeader('Authorization', `Bearer ${token}`);
-    xhr.setRequestHeader('Accept', 'application/vnd.github.raw');
-    xhr.onprogress = e => {
-      if (e.lengthComputable && onProgress) onProgress(Math.round((e.loaded / e.total) * 100));
-    };
-    xhr.onerror = () => reject(new Error('Network error downloading video'));
-    xhr.onload = () => {
-      if (xhr.status >= 200 && xhr.status < 300) {
-        const blob = new Blob([xhr.response], { type: mime });
-        blobCache.set(sha, blob);
-        resolve(blob);
-      } else {
-        reject(new Error(`Download failed (HTTP ${xhr.status})`));
-      }
-    };
-    xhr.send();
-  });
-}
-
-async function fetchJsonBlob(sha) {
-  try {
-    const res = await fetch(`${API}/git/blobs/${sha}`, {
-      headers: {
-        'Authorization': `Bearer ${token}`,
-        'Accept': 'application/vnd.github.raw'
-      }
-    });
-    if (!res.ok) return null;
-    return await res.json();
-  } catch {
-    return null;
-  }
-}
-
-async function verifyAndEnter(tok) {
-  token = tok.trim();
-  $('authErr').classList.add('hidden');
-  $('unlockBtn').disabled = true;
-  $('unlockBtn').textContent = 'Checking access…';
-  try {
-    const repo = await ghJson('');
-    if (!repo || !repo.full_name) throw new Error('Repo not accessible');
-    localStorage.setItem(TOKEN_KEY, token);
-    try {
-      const u = await ghJson('https://api.github.com/user');
-      if (u && u.login) currentUser = u.login;
-    } catch {}
-    $('authView').classList.add('hidden');
-    $('appView').classList.remove('hidden');
-    $('refreshBtn').classList.remove('hidden');
-    $('shareBtn').classList.remove('hidden');
-    $('logoutBtn').classList.remove('hidden');
-    await loadVideos();
+    const objUrl = URL.createObjectURL(new Blob([buf], {type: mime}));
+    const a = document.createElement('a');
+    a.href = objUrl;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(objUrl), 15000);
+    toast('Download started: ' + filename);
   } catch (e) {
-    token = '';
-    $('authErr').textContent = 'Access denied: ' + e.message + '. Check that your token has Contents read/write access to 0xnirlin/cdl1.';
-    $('authErr').classList.remove('hidden');
-    $('countBadge').textContent = 'Locked';
+    window.open(url, '_blank');
   } finally {
-    $('unlockBtn').disabled = false;
-    $('unlockBtn').textContent = 'Unlock CDL1 Drop';
+    btn.textContent = orig;
+    btn.disabled = false;
   }
 }
 
-async function listFolderSafe(path) {
-  try {
-    const items = await ghJson(`/contents/${path}?ref=${BRANCH}`);
-    return Array.isArray(items) ? items : [];
-  } catch {
-    return [];
-  }
+function getPostedSet(){
+  try { return new Set(JSON.parse(localStorage.getItem(POSTED_KEY) || '[]')); }
+  catch { return new Set(); }
 }
 
-async function loadVideos() {
-  const root = $('videoList');
-  $('countBadge').textContent = 'Loading…';
-  try {
-    const [inVideos, inRoot] = await Promise.all([
-      listFolderSafe(VIDEO_DIR),
-      listFolderSafe('')
-    ]);
-    const all = [...inVideos, ...inRoot.filter(x => x.type === 'file')];
-    const metaByBase = new Map();
-    for (const f of all) {
-      if (f.type === 'file' && /\.json$/i.test(f.name)) {
-        const key = f.path.replace(/\.json$/i, '');
-        metaByBase.set(key, f);
-      }
-    }
-    const videos = all
-      .filter(f => f.type === 'file' && VIDEO_RE.test(f.name))
-      .sort((a, b) => b.name.localeCompare(a.name));
-
-    const metas = await Promise.all(videos.map(v => {
-      const key = v.path.replace(VIDEO_RE, '');
-      const mf = metaByBase.get(key);
-      return mf ? fetchJsonBlob(mf.sha).then(data => ({ data, file: mf })) : Promise.resolve({ data: null, file: null });
-    }));
-
-    $('countBadge').textContent = `${videos.length} Video${videos.length === 1 ? '' : 's'}`;
-    if (!videos.length) {
-      root.innerHTML = '<div class="card empty">No videos yet. Drop an MP4 or MOV above — or upload directly to <code>videos/</code> in 0xnirlin/cdl1.</div>';
-      return;
-    }
-
-    const doneSet = getDoneSet();
-    root.innerHTML = '';
-    videos.forEach((v, idx) => {
-      const meta = metas[idx].data || {};
-      const metaFile = metas[idx].file;
-      const isDone = doneSet.has(v.path);
-      const title = meta.title || prettyName(v.name);
-      const ext = v.name.split('.').pop().toUpperCase();
-      const stamp = meta.uploadedAt || parseStamp(v.name);
-      const by = meta.uploadedBy ? `by ${meta.uploadedBy}` : '';
-      const card = document.createElement('article');
-      card.className = 'card';
-      card.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
-          <h3 class="title">${esc(title)}</h3>
-          <button class="btn subtle ${isDone ? 'done' : ''}" style="width:auto;white-space:nowrap" data-done>${isDone ? 'Saved ✓' : 'Mark Saved'}</button>
-        </div>
-        <div class="meta">
-          <span class="chip em">${fmtMB(v.size)} · ${esc(ext)}</span>
-          ${stamp ? `<span class="chip">${esc(stamp)}</span>` : ''}
-          ${by ? `<span class="chip">${esc(by)}</span>` : ''}
-          <span class="chip">${esc(v.name)}</span>
-        </div>
-        <div class="vwrap" data-vwrap>
-          <button class="btn subtle" style="width:auto" data-preview>Load Video Preview</button>
-          <div style="font-size:12px;color:var(--muted)" data-vstat>Streams privately from 0xnirlin/cdl1</div>
-        </div>
-        <button class="btn primary" data-save>Save Video to Phone / Download</button>
-        <div class="btn-row">
-          ${meta.caption ? '<button class="btn subtle" data-copy>Copy Caption / Notes</button>' : '<button class="btn subtle" data-copy-name>Copy Filename</button>'}
-          <button class="btn subtle danger" data-del>Delete Video</button>
-        </div>
-        ${meta.caption ? `<div class="lbl">Caption / Notes</div><div class="box">${esc(meta.caption)}</div>` : ''}
-      `;
-
-      const vwrap = card.querySelector('[data-vwrap]');
-      const vstat = card.querySelector('[data-vstat]');
-      const mime = mimeFor(v.name);
-
-      card.querySelector('[data-done]').onclick = () => toggleDone(v.path);
-
-      card.querySelector('[data-preview]').onclick = async (e) => {
-        const btn = e.currentTarget;
-        btn.disabled = true;
-        btn.textContent = 'Loading 0%…';
-        try {
-          const blob = await fetchBlobWithProgress(v.sha, mime, pct => {
-            btn.textContent = `Loading ${pct}%…`;
-            vstat.textContent = `Decrypting private video (${pct}%)`;
-          });
-          const objUrl = URL.createObjectURL(blob);
-          vwrap.classList.add('loaded');
-          vwrap.innerHTML = `<video controls playsinline preload="metadata" src="${objUrl}"></video>`;
-        } catch (err) {
-          btn.disabled = false;
-          btn.textContent = 'Retry Preview';
-          vstat.textContent = err.message;
-        }
-      };
-
-      card.querySelector('[data-save]').onclick = async (e) => {
-        const btn = e.currentTarget;
-        const orig = btn.textContent;
-        btn.disabled = true;
-        btn.textContent = blobCache.has(v.sha) ? 'Opening Save…' : 'Downloading 0%…';
-        try {
-          const blob = await fetchBlobWithProgress(v.sha, mime, pct => {
-            btn.textContent = `Downloading ${pct}%…`;
-          });
-          const file = new File([blob], v.name, { type: mime });
-          if (navigator.canShare && navigator.canShare({ files: [file] })) {
-            try {
-              await navigator.share({ files: [file], title: v.name });
-              toast('Opened Share Sheet');
-              return;
-            } catch (err) {
-              if (err && err.name === 'AbortError') return;
-            }
-          }
-          const objUrl = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = objUrl;
-          a.download = v.name;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          setTimeout(() => URL.revokeObjectURL(objUrl), 20000);
-          toast('Download started: ' + v.name);
-        } catch (err) {
-          toast('Error: ' + err.message);
-        } finally {
-          btn.disabled = false;
-          btn.textContent = orig;
-        }
-      };
-
-      const copyCapBtn = card.querySelector('[data-copy]');
-      if (copyCapBtn) copyCapBtn.onclick = () => copyText(meta.caption, 'caption');
-      const copyNameBtn = card.querySelector('[data-copy-name]');
-      if (copyNameBtn) copyNameBtn.onclick = () => copyText(v.name, 'filename');
-
-      const delBtn = card.querySelector('[data-del]');
-      let armed = false;
-      delBtn.onclick = async () => {
-        if (!armed) {
-          armed = true;
-          delBtn.textContent = 'Tap again to delete';
-          setTimeout(() => { armed = false; delBtn.textContent = 'Delete Video'; }, 3500);
-          return;
-        }
-        delBtn.disabled = true;
-        delBtn.textContent = 'Deleting…';
-        try {
-          await ghJson(`/contents/${v.path.split('/').map(encodeURIComponent).join('/')}`, {
-            method: 'DELETE',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ message: `Delete ${v.name}`, sha: v.sha, branch: BRANCH })
-          });
-          if (metaFile) {
-            try {
-              await ghJson(`/contents/${metaFile.path.split('/').map(encodeURIComponent).join('/')}`, {
-                method: 'DELETE',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ message: `Delete ${metaFile.name}`, sha: metaFile.sha, branch: BRANCH })
-              });
-            } catch {}
-          }
-          blobCache.delete(v.sha);
-          toast('Deleted ' + v.name);
-          await loadVideos();
-        } catch (err) {
-          toast('Delete failed: ' + err.message);
-          delBtn.disabled = false;
-          delBtn.textContent = 'Delete Video';
-        }
-      };
-
-      root.appendChild(card);
-    });
-  } catch (e) {
-    $('countBadge').textContent = 'Error';
-    root.innerHTML = `<div class="card"><div class="err">Could not load videos: ${esc(e.message)}</div></div>`;
-  }
+function togglePosted(id){
+  const s = getPostedSet();
+  if (s.has(id)) s.delete(id); else s.add(id);
+  localStorage.setItem(POSTED_KEY, JSON.stringify([...s]));
+  renderReels();
 }
 
-function selectFile(file) {
-  $('uploadErr').classList.add('hidden');
-  if (!file) return;
-  const mb = file.size / (1024 * 1024);
-  if (mb > MAX_WEB_MB) {
-    selectedFile = null;
-    $('uploadFields').classList.add('hidden');
-    $('uploadErr').textContent = `File is ${mb.toFixed(1)} MB. Browser upload supports up to ${MAX_WEB_MB} MB (GitHub API base64 limit). Compress to 720p or push via git into videos/ (up to 100 MB).`;
-    $('uploadErr').classList.remove('hidden');
-    return;
-  }
-  selectedFile = file;
-  $('dropTitle').textContent = file.name;
-  $('dropSub').textContent = `${fmtMB(file.size)} · Ready to upload`;
-  $('uploadFields').classList.remove('hidden');
+function renderReels(){
+  const root = document.getElementById('reelsRoot');
+  root.innerHTML = '';
+  const doneSet = getPostedSet();
+  manifest.reels.forEach(r => {
+    const isDone = doneSet.has(r.id);
+    const card = document.createElement('article');
+    card.className = 'card';
+    card.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+        <h2 class="title">${esc(r.title)}</h2>
+        <button class="btn subtle ${isDone?'done':''}" style="width:auto;white-space:nowrap" data-done>${isDone ? 'Posted ✓' : 'Mark Posted'}</button>
+      </div>
+      <div class="meta">
+        <span class="chip em">${esc(r.series)}</span>
+        <span class="chip">${esc(r.duration)}</span>
+        <span class="chip">${r.size_mb} MB · 1080p</span>
+        ${r.keyword ? `<span class="chip em">Keyword: ${esc(r.keyword)}</span>` : ''}
+      </div>
+      <div class="vwrap">
+        <video controls playsinline preload="metadata" src="${esc(r.video_url)}"></video>
+      </div>
+      <button class="btn primary" data-save>Save Video to Phone / Share to IG</button>
+      <div class="btn-row">
+        <button class="btn subtle" data-copy-cap>Copy Caption</button>
+        <button class="btn subtle" data-copy-dm>Copy DM Reply</button>
+      </div>
+      <div class="lbl">Caption (Paste into Instagram / TikTok / Facebook)</div>
+      <div class="box">${esc(r.caption)}</div>
+      <div class="lbl">Comment-to-DM Reply (Keyword: ${esc(r.keyword)})</div>
+      <div class="box">${esc(r.dm)}</div>
+      <div class="lbl">App Store Link</div>
+      <div class="box" style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <span style="font-size:13px;color:#6ee7b7">${esc(r.app_store_url)}</span>
+        <button class="btn subtle" style="width:auto;white-space:nowrap;padding:7px 12px" data-copy-link>Copy</button>
+      </div>
+    `;
+    card.querySelector('[data-done]').onclick = () => togglePosted(r.id);
+    card.querySelector('[data-copy-cap]').onclick = () => copyText(r.caption, 'caption');
+    card.querySelector('[data-copy-dm]').onclick = () => copyText(r.dm, 'DM reply');
+    card.querySelector('[data-copy-link]').onclick = () => copyText(r.app_store_url, 'App Store link');
+    card.querySelector('[data-save]').onclick = (e) => shareOrDownloadUrl(r.video_url, r.filename, 'video/mp4', e.currentTarget);
+    root.appendChild(card);
+  });
 }
 
-$('dropzone').onclick = () => $('fileInput').click();
-$('fileInput').onchange = e => selectFile(e.target.files[0]);
-$('dropzone').ondragover = e => { e.preventDefault(); $('dropzone').classList.add('drag'); };
-$('dropzone').ondragleave = () => $('dropzone').classList.remove('drag');
-$('dropzone').ondrop = e => {
-  e.preventDefault();
-  $('dropzone').classList.remove('drag');
-  if (e.dataTransfer.files && e.dataTransfer.files[0]) selectFile(e.dataTransfer.files[0]);
-};
-
-$('uploadBtn').onclick = async () => {
-  if (!selectedFile) return;
-  $('uploadErr').classList.add('hidden');
-  $('uploadBtn').disabled = true;
-  $('uploadProgWrap').classList.remove('hidden');
-  $('uploadProgBar').style.width = '0%';
-  $('uploadProgTxt').textContent = 'Encoding video…';
-
-  try {
-    const destName = cleanFileName(selectedFile.name);
-    const destPath = `${VIDEO_DIR}/${destName}`;
-    const b64 = await readAsBase64(selectedFile);
-    $('uploadProgTxt').textContent = 'Uploading 0%…';
-    await putFileWithProgress(destPath, b64, `Upload ${destName}`, pct => {
-      $('uploadProgBar').style.width = pct + '%';
-      $('uploadProgTxt').textContent = pct < 100 ? `Uploading ${pct}%…` : 'Saving to private repo…';
-    });
-
-    const title = $('vidTitle').value.trim();
-    const caption = $('vidNote').value.trim();
-    if (title || caption) {
-      const metaObj = {
-        title: title || prettyName(destName),
-        caption,
-        uploadedBy: currentUser || '',
-        uploadedAt: new Date().toISOString().slice(0, 16).replace('T', ' ')
-      };
-      const metaJson = unescape(encodeURIComponent(JSON.stringify(metaObj, null, 2)));
-      const metaPath = destPath.replace(VIDEO_RE, '.json');
-      await putFileWithProgress(metaPath, btoa(metaJson), `Metadata for ${destName}`);
-    }
-
-    selectedFile = null;
-    $('fileInput').value = '';
-    $('vidTitle').value = '';
-    $('vidNote').value = '';
-    $('dropTitle').textContent = 'Tap to pick a video or drag & drop';
-    $('dropSub').textContent = 'MP4 / MOV / WEBM · up to 70 MB per video in browser (100 MB via git push)';
-    $('uploadFields').classList.add('hidden');
-    $('uploadProgWrap').classList.add('hidden');
-    toast('Uploaded to private repo!');
-    await loadVideos();
-  } catch (e) {
-    $('uploadProgWrap').classList.add('hidden');
-    $('uploadErr').textContent = e.message;
-    $('uploadErr').classList.remove('hidden');
-  } finally {
-    $('uploadBtn').disabled = false;
-  }
-};
-
-$('unlockBtn').onclick = () => {
-  const tok = $('tokenInput').value.trim();
-  if (!tok) {
-    $('authErr').textContent = 'Paste a GitHub token first.';
-    $('authErr').classList.remove('hidden');
-    return;
-  }
-  verifyAndEnter(tok);
-};
-$('tokenInput').onkeydown = e => { if (e.key === 'Enter') $('unlockBtn').click(); };
-$('refreshBtn').onclick = () => loadVideos();
-$('shareBtn').onclick = () => {
-  const url = `${location.origin}${location.pathname}#token=${encodeURIComponent(token)}`;
-  copyText(url, 'private cofounder link');
-};
-$('logoutBtn').onclick = () => {
-  localStorage.removeItem(TOKEN_KEY);
-  token = '';
-  blobCache.clear();
-  $('tokenInput').value = '';
-  $('appView').classList.add('hidden');
-  $('authView').classList.remove('hidden');
-  $('refreshBtn').classList.add('hidden');
-  $('shareBtn').classList.add('hidden');
-  $('logoutBtn').classList.add('hidden');
-  $('countBadge').textContent = 'Locked';
-  toast('Locked');
-};
-
-(function init() {
-  const hash = location.hash || '';
-  const m = hash.match(/[#&](?:token|t)=([^&]+)/);
-  if (m && m[1]) {
-    const hashTok = decodeURIComponent(m[1]).trim();
-    history.replaceState(null, '', location.pathname + location.search);
-    if (hashTok) {
-      verifyAndEnter(hashTok);
-      return;
-    }
-  }
-  const saved = localStorage.getItem(TOKEN_KEY);
-  if (saved) verifyAndEnter(saved);
-})();
+fetch('data/manifest.json?t=' + Date.now(), {cache:'no-cache'})
+  .then(r => r.json())
+  .then(m => {
+    manifest = m;
+    document.getElementById('countBadge').textContent = m.reels.length + ' Reel' + (m.reels.length===1?'':'s');
+    renderReels();
+  })
+  .catch(err => {
+    document.getElementById('countBadge').textContent = 'Error';
+    document.getElementById('reelsRoot').innerHTML = `<div class="card">Failed to load videos: ${esc(err.message)}</div>`;
+  });
 </script>
 </body>
 </html>
