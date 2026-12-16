@@ -1,9 +1,23 @@
 {
-  "generated": "2026-12-15T16:12:09",
+  "generated": "2026-12-16T13:27:31",
   "reels": [
     {
+      "id": "cinema-park04-concrete-pillars-dock",
+      "title": "Park 04 (53s) — Concrete Pillar Covered Warehouse Dock (Zero-Tail-Swing Squeeze)",
+      "series": "CDLBlitz Cinema 3D",
+      "duration": "52.5s",
+      "size_mb": 24.6,
+      "filename": "CDLBlitz_Park04_ConcretePillarDock_1080p.mp4",
+      "video_url": "media/CDLBlitz_Park04_ConcretePillarDock_1080p.mp4",
+      "keyword": "CDL",
+      "caption": "90% of rookie CDL attempts blow up on tight docks from one pillar mistake.\n\npulling too close forces a 53-foot trailer to pivot right inside the gate, so the mid-wall swings sideways toward steel bollards before your rear axles square up. start ten feet wider out in the open apron instead. drop your hand to 6 o'clock and push left early.\n\nwant to clear your CDL first try? we assembled over 1,000 real CDL quizzes and backing drills at cdlblitz.com\n\n#cdl #cdlbacking #alleydock #semitruck #truckdriver #trucking #classacdl #cdltest #cdlpractice #truckerlife #truckingschool #backingtips #cdlblitz",
+      "dm": "we assembled 1,000+ real CDL quizzes and backing drills so you can clear your CDL first try: https://cdlblitz.com",
+      "cta_url": "https://cdlblitz.com",
+      "added": "2026-12-16"
+    },
+    {
       "id": "viral290k-park01-energetic-trial",
-      "title": "Park 01 TRIAL REEL (44s) \u2014 Energetic Voice + Beat + Real Air-Brake SFX",
+      "title": "Park 01 TRIAL REEL (44s) — Energetic Voice + Beat + Real Air-Brake SFX",
       "series": "CDLBlitz 3D Trial",
       "duration": "44.5s",
       "size_mb": 27.2,
@@ -17,7 +31,7 @@
     },
     {
       "id": "viral290k-park01-blindside-truckstop",
-      "title": "Park 01 (44s) \u2014 Tight Truck-Stop Blind-Side Parking Between Two Sleepers",
+      "title": "Park 01 (44s) — Tight Truck-Stop Blind-Side Parking Between Two Sleepers",
       "series": "CDLBlitz 3D",
       "duration": "44.5s",
       "size_mb": 27.2,
@@ -31,7 +45,7 @@
     },
     {
       "id": "viral290k-park02-curbside-parallel",
-      "title": "Park 02 (43s) \u2014 Curbside Parallel Park a 70-Ft Semi Between Two Trucks",
+      "title": "Park 02 (43s) — Curbside Parallel Park a 70-Ft Semi Between Two Trucks",
       "series": "CDLBlitz 3D",
       "duration": "42.8s",
       "size_mb": 16.6,
@@ -45,7 +59,7 @@
     },
     {
       "id": "viral290k-park03-tight-dock-pullup",
-      "title": "Park 03 (46s) \u2014 Tight Alley-Dock Jackknife Rescue & Pull-Up Reset",
+      "title": "Park 03 (46s) — Tight Alley-Dock Jackknife Rescue & Pull-Up Reset",
       "series": "CDLBlitz 3D",
       "duration": "46.3s",
       "size_mb": 25.1,
